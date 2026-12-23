@@ -36,7 +36,7 @@ export interface Scenario {
   annualRateChange: number;
   salaryGrowthChange: number;
   monthlyExpenseChange: number;
-  monthlyOffsetContribution: number;
+  monthlyOffsetContribution: number; // Assume any extra monthly offset contributions *only* go towards PPOR, i.e., loans[0], not investment properties.
 }
 
 export interface ProjectionPoint {
