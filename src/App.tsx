@@ -1,5 +1,6 @@
 import './App.css';
 import { useFinancialState } from './hooks/useFinancialState';
+import { BaselineSummary } from './components/BaselineSummary';
 import { SummaryCards } from './components/SummaryCards';
 import { ScenarioControls } from './components/ScenarioControls';
 import { ProjectionTable } from './components/ProjectionTable';
@@ -23,7 +24,7 @@ export function App() {
         <h1>Mortgage &amp; Financial Planning Simulator</h1>
       </header>
 
-      <ScenarioControls 
+      <ScenarioControls
         scenario={state.scenario}
         horizonMonths={horizonMonths}
         onUpdateScenario={updateScenario}
@@ -42,7 +43,9 @@ export function App() {
         horizonMonths={horizonMonths}
       />
 
-      <ProjectionTable 
+      <BaselineSummary state={state} />
+
+      <ProjectionTable
         projections={projections}
         horizonMonths={horizonMonths}
       />

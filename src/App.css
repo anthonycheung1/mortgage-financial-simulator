@@ -212,3 +212,45 @@ header h1 {
     justify-self: stretch;
   }
 }
+
+/* Baseline Summary */
+.baseline-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.baseline-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.9rem 1.25rem;
+}
+
+.baseline-grid > div {
+  background: var(--surface-subtle);
+  border: 1px solid #e6ebf1;
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+}
+
+.baseline-grid dt {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.baseline-grid dd {
+  margin: 0.25rem 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.baseline-grid dd.num {
+  font-variant-numeric: tabular-nums;
+}
