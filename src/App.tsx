@@ -1,6 +1,7 @@
 import { useFinancialState } from './hooks/useFinancialState';
 import { SummaryCards } from './components/SummaryCards';
 import { ScenarioControls } from './components/ScenarioControls';
+import { ProjectionTable } from './components/ProjectionTable';
 
 export function App() {
   const {
@@ -19,9 +20,6 @@ export function App() {
     <main className="app-shell">
       <header>
         <h1>Mortgage &amp; Financial Planning Simulator</h1>
-        <button type="button" onClick={resetDemoState}>
-          Reset Demo Data
-        </button>
       </header>
 
       <ScenarioControls 
@@ -40,6 +38,11 @@ export function App() {
         totalOffset={totals.totalOffset}
         netDebt={totals.netDebt}
         projectedInterest={finalPoint ? finalPoint.interestPaid : 0}
+        horizonMonths={horizonMonths}
+      />
+
+      <ProjectionTable 
+        projections={projections}
         horizonMonths={horizonMonths}
       />
     </main>
