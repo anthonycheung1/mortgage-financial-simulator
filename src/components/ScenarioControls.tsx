@@ -6,7 +6,7 @@ type ScenarioControlsProps = {
   onUpdateScenario: <K extends keyof Scenario>(field: K, value: Scenario[K]) => void;
   onHorizonChange: (months: number) => void;
   onReset: () => void;
-}
+};
 
 function parseNumberInput(raw: string, fallback = 0): number {
   const parsed = Number(raw);
@@ -18,13 +18,10 @@ export function ScenarioControls({
   horizonMonths,
   onUpdateScenario,
   onHorizonChange,
-  onReset
+  onReset,
 }: ScenarioControlsProps) {
   return (
     <section aria-label="Scenario controls" className="controls-panel">
-      <button type="button" onClick={onReset}>
-        Reset Demo Data
-      </button>
       <label>
         Rate change (percentage points): {scenario.annualRateChange.toFixed(2)}
         <input
@@ -70,6 +67,14 @@ export function ScenarioControls({
           <option value={360}>30 years (360m)</option>
         </select>
       </label>
+
+      <button type="button" onClick={onReset}>
+        Reset Demo Data
+      </button>
+
+      <p className="domain-note">
+        Extra monthly offset top-ups apply to PPOR (<code>loans[0]</code>). All projections are illustrative and not financial advice.
+      </p>
     </section>
   );
 }

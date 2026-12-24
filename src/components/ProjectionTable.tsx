@@ -3,7 +3,7 @@ import type { ProjectionPoint } from '../types/finance';
 type ProjectionTableProps = {
   projections: ProjectionPoint[];
   horizonMonths?: number;
-}
+};
 
 function formatAud(value: number): string {
   const safe = Number.isFinite(value) ? value : 0;
@@ -44,10 +44,10 @@ export function ProjectionTable({ projections, horizonMonths }: ProjectionTableP
           <thead>
             <tr>
               <th>Period</th>
-              <th>Loan Balance</th>
-              <th>Offset Balance</th>
-              <th>Net Debt</th>
-              <th>Cumulative Interest</th>
+              <th className="num">Loan Balance</th>
+              <th className="num">Offset Balance</th>
+              <th className="num">Net Debt</th>
+              <th className="num">Cumulative Interest</th>
             </tr>
           </thead>
           <tbody>

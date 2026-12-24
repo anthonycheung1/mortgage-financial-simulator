@@ -1,3 +1,4 @@
+import './App.css';
 import { useFinancialState } from './hooks/useFinancialState';
 import { SummaryCards } from './components/SummaryCards';
 import { ScenarioControls } from './components/ScenarioControls';
