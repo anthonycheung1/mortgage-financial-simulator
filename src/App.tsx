@@ -1,4 +1,5 @@
 import { useFinancialState } from './hooks/useFinancialState';
+import { SummaryCards } from './components/SummaryCards';
 
 export function App() {
   const {
@@ -70,14 +71,16 @@ export function App() {
         </label>
       </section>
 
-      <section aria-label="Summary">
-        <div>Net Debt: ${Math.round(totals.netDebt).toLocaleString()}</div>
-        <div>Monthly Expenses: ${Math.round(totals.monthlyExpenses).toLocaleString()}</div>
-        <div>
-          Projected Interest ({horizonMonths}m): $
-          {finalPoint ? Math.round(finalPoint.interestPaid).toLocaleString() : '0'}
-        </div>
-      </section>
+      <SummaryCards
+        grossAnnual={totals.grossAnnual}
+        netAnnual={totals.netAnnual}
+        monthlyExpenses={totals.monthlyExpenses}
+        totalPrincipal={totals.totalPrincipal}
+        totalOffset={totals.totalOffset}
+        netDebt={totals.netDebt}
+        projectedInterest={finalPoint ? finalPoint.interestPaid : 0}
+        horizonMonths={horizonMonths}
+      />
     </main>
   );
 }
