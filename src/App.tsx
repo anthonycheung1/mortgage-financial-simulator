@@ -1,122 +1,85 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useFinancialState } from './hooks/useFinancialState';
 
-function App() {
-  const [count, setCount] = useState(0)
+export function App() {
+  const {
+    state,
+    horizonMonths,
+    setHorizonMonths,
+    updateScenario,
+    resetDemoState,
+    totals,
+    projections,
+  } = useFinancialState();
+
+  const finalPoint = projections[projections.length - 1];
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
+    <main className="app-shell">
+      <header>
+        <h1>Mortgage &amp; Financial Planning Simulator</h1>
+        <button type="button" onClick={resetDemoState}>
+          Reset Demo Data
         </button>
+      </header>
+
+      <section aria-label="Scenario controls">
+        <label>
+          Rate change (percentage points): {state.scenario.annualRateChange.toFixed(2)}
+          <input
+            type="range"
+            min={-3}
+            max={4}
+            step={0.25}
+            value={state.scenario.annualRateChange}
+            onChange={(e) => updateScenario('annualRateChange', Number(e.target.value))}
+          />
+        </label>
+
+        <label>
+          Monthly PPOR offset top-up ($):
+          <input
+            type="number"
+            min={0}
+            step={100}
+            value={state.scenario.monthlyOffsetContribution}
+            onChange={(e) => updateScenario('monthlyOffsetContribution', Number(e.target.value))}
+          />
+        </label>
+
+        <label>
+          Monthly expense change ($):
+          <input
+            type="number"
+            step={100}
+            value={state.scenario.monthlyExpenseChange}
+            onChange={(e) => updateScenario('monthlyExpenseChange', Number(e.target.value))}
+          />
+        </label>
+
+        <label>
+          Horizon (months)
+          <select
+            value={horizonMonths}
+            onChange={(e) => setHorizonMonths(Number(e.target.value))}
+          >
+            <option value={60}>5 years (60m)</option>
+            <option value={120}>10 years (120m)</option>
+            <option value={240}>20 years (240m)</option>
+            <option value={360}>30 years (360m)</option>
+          </select>
+        </label>
       </section>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+      <section aria-label="Summary">
+        <div>Net Debt: ${Math.round(totals.netDebt).toLocaleString()}</div>
+        <div>Monthly Expenses: ${Math.round(totals.monthlyExpenses).toLocaleString()}</div>
+        <div>
+          Projected Interest ({horizonMonths}m): $
+          {finalPoint ? Math.round(finalPoint.interestPaid).toLocaleString() : '0'}
         </div>
       </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    </main>
+  );
 }
 
-export default App
+export default App;
