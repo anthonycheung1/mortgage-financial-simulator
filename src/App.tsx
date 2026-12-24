@@ -1,6 +1,6 @@
 import './App.css';
 import { useFinancialState } from './hooks/useFinancialState';
-import { BaselineSummary } from './components/BaselineSummary';
+import { BaselineEditor } from './components/BaselineEditor';
 import { SummaryCards } from './components/SummaryCards';
 import { ScenarioControls } from './components/ScenarioControls';
 import { ProjectionTable } from './components/ProjectionTable';
@@ -11,6 +11,9 @@ export function App() {
     horizonMonths,
     setHorizonMonths,
     updateScenario,
+    updatePrimaryEmployment,
+    updatePrimaryMortgage,
+    updateExpenseAmount,
     resetDemoState,
     totals,
     projections,
@@ -43,7 +46,12 @@ export function App() {
         horizonMonths={horizonMonths}
       />
 
-      <BaselineSummary state={state} />
+      <BaselineEditor
+        state={state}
+        onUpdateEmployment={updatePrimaryEmployment}
+        onUpdateMortgage={updatePrimaryMortgage}
+        onUpdateExpenseAmount={updateExpenseAmount}
+      />
 
       <ProjectionTable
         projections={projections}
